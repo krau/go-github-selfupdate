@@ -37,7 +37,6 @@ func findAssetFromRelease(rel *github.RepositoryRelease,
 		return nil, semver.Version{}, false
 	}
 	if indices[0] > 0 {
-		log.Println("Strip prefix of version", verText[:indices[0]], "from", verText)
 		verText = verText[indices[0]:]
 	}
 

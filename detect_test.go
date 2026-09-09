@@ -7,7 +7,7 @@ import (
 	"testing"
 
 	"github.com/blang/semver"
-	"github.com/google/go-github/v30/github"
+	"github.com/google/go-github/v90/github"
 )
 
 func TestDetectReleaseWithVersionPrefix(t *testing.T) {
@@ -232,7 +232,7 @@ func TestFindReleaseAndAsset(t *testing.T) {
 			name: "find asset, no filters",
 			rels: &github.RepositoryRelease{
 				Name:    &rel1,
-				TagName: &v1,
+				TagName: v1,
 				Assets: []*github.ReleaseAsset{
 					{
 						Name: &asset1,
@@ -249,7 +249,7 @@ func TestFindReleaseAndAsset(t *testing.T) {
 			name: "don't find asset with wrong extension, no filters",
 			rels: &github.RepositoryRelease{
 				Name:    &rel11,
-				TagName: &v11,
+				TagName: v11,
 				Assets: []*github.ReleaseAsset{
 					{
 						Name: &wrongAsset1,
@@ -264,7 +264,7 @@ func TestFindReleaseAndAsset(t *testing.T) {
 			name: "find asset with different name, no filters",
 			rels: &github.RepositoryRelease{
 				Name:    &rel11,
-				TagName: &v11,
+				TagName: v11,
 				Assets: []*github.ReleaseAsset{
 					{
 						Name: &asset1,
@@ -281,7 +281,7 @@ func TestFindReleaseAndAsset(t *testing.T) {
 			name: "find asset, no filters (2)",
 			rels: &github.RepositoryRelease{
 				Name:    &rel11,
-				TagName: &v11,
+				TagName: v11,
 				Assets: []*github.ReleaseAsset{
 					{
 						Name: &asset11,
@@ -299,7 +299,7 @@ func TestFindReleaseAndAsset(t *testing.T) {
 			name: "find asset, match filter",
 			rels: &github.RepositoryRelease{
 				Name:    &rel11,
-				TagName: &v11,
+				TagName: v11,
 				Assets: []*github.ReleaseAsset{
 					{
 						Name: &asset11,
@@ -321,7 +321,7 @@ func TestFindReleaseAndAsset(t *testing.T) {
 			name: "find asset, match another filter",
 			rels: &github.RepositoryRelease{
 				Name:    &rel11,
-				TagName: &v11,
+				TagName: v11,
 				Assets: []*github.ReleaseAsset{
 					{
 						Name: &asset11,
@@ -343,7 +343,7 @@ func TestFindReleaseAndAsset(t *testing.T) {
 			name: "find asset, match any filter",
 			rels: &github.RepositoryRelease{
 				Name:    &rel11,
-				TagName: &v11,
+				TagName: v11,
 				Assets: []*github.ReleaseAsset{
 					{
 						Name: &asset11,
@@ -368,7 +368,7 @@ func TestFindReleaseAndAsset(t *testing.T) {
 			name: "find asset, match no filter",
 			rels: &github.RepositoryRelease{
 				Name:    &rel11,
-				TagName: &v11,
+				TagName: v11,
 				Assets: []*github.ReleaseAsset{
 					{
 						Name: &asset11,

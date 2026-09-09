@@ -6,7 +6,7 @@ import (
 	"net/http"
 	"regexp"
 
-	"github.com/google/go-github/v30/github"
+	"github.com/google/go-github/v90/github"
 )
 
 // Updater is responsible for managing the context of self-update.
@@ -49,7 +49,10 @@ func NewUpdater(ctx context.Context, config Config) (*Updater, error) {
 	}
 
 	if config.EnterpriseBaseURL == "" {
-		client := github.NewClient(config.HTTPClient)
+		client, err := github.NewClient(clientOptions(config.HTTPClient)...)
+		if err != nil {
+			return nil, err
+		}
 		return &Updater{api: client, apiCtx: ctx, validator: config.Validator, filters: filtersRe}, nil
 	}
 
@@ -57,17 +60,31 @@ func NewUpdater(ctx context.Context, config Config) (*Updater, error) {
 	if u == "" {
 		u = config.EnterpriseBaseURL
 	}
-	client, err := github.NewEnterpriseClient(config.EnterpriseBaseURL, u, config.HTTPClient)
+	opts := clientOptions(config.HTTPClient)
+	opts = append(opts, github.WithEnterpriseURLs(config.EnterpriseBaseURL, u))
+	client, err := github.NewClient(opts...)
 	if err != nil {
 		return nil, err
 	}
 	return &Updater{api: client, apiCtx: ctx, validator: config.Validator, filters: filtersRe}, nil
 }
 
+// clientOptions builds GitHub client options for an optional custom HTTP client.
+func clientOptions(httpClient *http.Client) []github.ClientOptionsFunc {
+	if httpClient == nil {
+		return nil
+	}
+	return []github.ClientOptionsFunc{github.WithHTTPClient(httpClient)}
+}
+
 // DefaultUpdater creates a new updater instance with default configuration.
 // It initializes GitHub API client with default API base URL.
 // If you set your API token to $GITHUB_TOKEN, the client will use it.
 func DefaultUpdater() *Updater {
-	ctx := context.Background()
-	return &Updater{api: github.NewClient(http.DefaultClient), apiCtx: ctx}
+	client, err := github.NewClient(github.WithHTTPClient(http.DefaultClient))
+	if err != nil {
+		// NewClient only fails on invalid client options, which are fixed here.
+		panic(fmt.Sprintf("failed to create default GitHub client: %v", err))
+	}
+	return &Updater{api: client, apiCtx: context.Background()}
 }
